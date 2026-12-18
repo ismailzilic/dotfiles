@@ -7,14 +7,13 @@ return {
     		"WhoIsSethDaniel/mason-tool-installer.nvim",
     		dependencies = { "mason-org/mason.nvim" },
     		opts = {
-      		ensure_installed = {
-        		"ruff", -- Python linter
-        		"selene", -- Lua linter
-        		"checkstyle", -- Java linter
-        		"ktlint", -- Kotlin linter
-        		"shellcheck", -- Bash linter
-        		"eslint_d", -- JS/TS linter
-      		},
+       		ensure_installed = {
+         		"clang-format", -- C/C++ formatter
+         		"ruff", -- Python linter
+         		"selene", -- Lua linter
+         		"shellcheck", -- Bash linter
+         		"eslint_d", -- JS/TS linter
+       		},
     		},
   	},
   	{
@@ -29,8 +28,6 @@ return {
         		"cssls", -- CSS
         		"html", -- HTML
         		"asm_lsp", -- Assembly
-        		"jdtls", -- Java
-        		"kotlin_lsp", -- Kotlin
       		},
     		},
   	},

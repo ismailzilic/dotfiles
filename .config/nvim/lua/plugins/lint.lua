@@ -12,8 +12,6 @@ return {
 		local lint = require("lint")
 
 		lint.linters_by_ft = {
-			java = { "checkstyle" },
-			kotlin = { "ktlint" },
 			rust = { "clippy" },
 			python = { "ruff" },
 			c = { "cppcheck" },

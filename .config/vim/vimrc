@@ -1,0 +1,7 @@
+source ~/dotfiles/.config/vim/options.vim
+source ~/dotfiles/.config/vim/keybinds.vim
+source ~/dotfiles/.config/vim/plugins.vim
+source ~/dotfiles/.config/vim/colors.vim
+source ~/dotfiles/.config/vim/fzf.vim
+source ~/dotfiles/.config/vim/lightline.vim
+source ~/dotfiles/.config/vim/lsp.vim

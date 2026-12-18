@@ -1,77 +1,72 @@
 {
-    	"layer": "top",
-    	"position": "bottom",
-    	"height": 28,
-    	"modules-left": ["hyprland/workspaces"],
+    "layer": "top",
+    "position": "bottom",
+    "height": 28,
+    "modules-left": ["hyprland/workspaces"],
     // "modules-center": ["hyprland/window"],
     "modules-right": [
-    	    "tray",
-    	    "custom/audio",
-            // "network",
-            "custom/ip",
-            "custom/mem",
-            "custom/cpu",
-            "custom/gpu",
-            "clock"
+        "tray",
+        "custom/audio",
+        // "network",
+        "custom/mem",
+        "custom/cpu",
+        "custom/gpu",
+        "clock",
     ],
     "hyprland/workspaces": {
-            "format": "{name}",
-            "format-icons": {
-            	    "1": "1",
-            	    "2": "2",
-            	    "3": "3",
-            	    "4": "4",
-            	    "5": "5",
-            	    "6": "6",
-            	    "7": "7",
-            	    "8": "8",
-            	    "9": "9",
-            	    "10": "10"
-            }
+        "format": "{name}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+        },
     },
     "hyprland/window": {
-            "max-length": 80
-    },
-    "custom/ip": {
-            "exec": "$HOME/.config/waybar/scripts/ip.sh",
-            "interval": 30,
-            "format": "{}"
+        "max-length": 80,
     },
     "custom/mem": {
-            "exec": "$HOME/.config/waybar/scripts/mem.sh",
-            "interval": 5,
-            "format": "{}"
+        "exec": "waybar-mem",
+        "interval": 5,
+        "format": "{}",
     },
     "custom/cpu": {
-            "exec": "$HOME/.config/waybar/scripts/cpu.sh",
-            "interval": 5,
-            "format": "{}",
-            "on-click": "corectrl"
+        "exec": "waybar-cpu",
+        "interval": 5,
+        "format": "{}",
+        "on-click": "corectrl",
     },
     "custom/gpu": {
-            "exec": "$HOME/.config/waybar/scripts/gpu.sh",
-            "interval": 10,
-            "format": "{}",
-            "on-click": "corectrl"
+        "exec": "waybar-gpu",
+        "interval": 10,
+        "format": "{}",
+        "on-click": "corectrl",
     },
     "custom/audio": {
-    	    "exec": "$HOME/.config/waybar/scripts/audio.sh",
-    	    "signal": 8,
-    	    "interval": "once",
-    	    "format": "{}",
-    	    "on-click": "pavucontrol"
+        "exec": "waybar-audio",
+        "signal": 8,
+        "interval": "once",
+        "format": "{}",
+        "on-click": "pavucontrol",
     },
     "network": {
-            "format-disconnected": "Net: Disconnected",
-            "format-ethernet": "Dn: {bandwidthDownBytes} Up: {bandwidthUpBytes}",
-            "format-wifi": "Dn: {bandwidthDownBytes} Up: {bandwidthUpBytes}",
-            "tooltip-format-disconnected": "No network connection",
-            "tooltip-format-ethernet": "Ethernet: {ifname} ({ipaddr})",
-            "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%)",
-            "interval": 3
+        "format-disconnected": "Net: Disconnected",
+        "format-ethernet": "Dn: {bandwidthDownBytes} Up: {bandwidthUpBytes}",
+        "format-wifi": "Dn: {bandwidthDownBytes} Up: {bandwidthUpBytes}",
+        "tooltip-format-disconnected": "No network connection",
+        "tooltip-format-ethernet": "Ethernet: {ifname} ({ipaddr})",
+        "tooltip-format-wifi": "WiFi: {essid} ({signalStrength}%)",
+        "interval": 3,
     },
     "clock": {
-            "format": "{:%d.%m.%Y %H:%M}",
-            "interval": 30
-    }
+        "format": "{:%d.%m.%Y %H:%M}",
+        "interval": 30,
+        "on-click": "gnome-calendar"
+    },
 }

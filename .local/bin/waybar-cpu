@@ -1,0 +1,21 @@
+#!/bin/sh
+# Waybar module: CPU utilisation and AMD package temperature.
+#
+# Output: "CPU: 27% 50°C"  (either "?" if unavailable)
+
+set -u
+
+usage=$(top -bn1 2>/dev/null | awk '/^%Cpu/ { printf "%.0f", 100 - $8; exit }')
+
+# k10temp is the AMD package sensor
+temp=""
+for name_file in /sys/class/hwmon/hwmon*/name; do
+	[ -r "$name_file" ] || continue
+	[ "$(cat "$name_file")" = "k10temp" ] || continue
+	temp=$(cat "${name_file%/name}/temp1_input" 2>/dev/null || true)
+	break
+done
+
+[ -n "$temp" ] && temp="$((temp / 1000))°C" || temp="?°C"
+
+printf 'CPU: %s%% %s\n' "${usage:-?}" "$temp"

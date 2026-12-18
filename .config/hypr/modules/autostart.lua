@@ -9,8 +9,12 @@ local function start_once()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("dunst")
 	hl.exec_cmd("awww-daemon")
+	hl.exec_cmd("tailscale systray")
+	hl.exec_cmd("sunshine")
 
-	hl.exec_cmd("easyeffects")
+	hl.timer(function ()
+		hl.exec_cmd("easyeffects")
+	end, { timeout = 1000, type = "oneshot" })
 end
 
 hl.on("hyprland.start", start_once)

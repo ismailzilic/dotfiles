@@ -1,3 +1,14 @@
+-- User scripts (~/.local/bin, stowed from ~/dotfiles/.local/bin).
+-- Setting PATH here ensures they are available to keybind commands and autostarted processes.
+local user_bin = os.getenv("HOME") .. "/.local/bin"
+local path = os.getenv("PATH") or ""
+
+if not string.find(":" .. path .. ":", ":" .. user_bin .. ":", 1, true) then
+    path = user_bin .. ":" .. path
+end
+
+hl.env("PATH", path)
+
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 

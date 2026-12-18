@@ -28,6 +28,7 @@ vim.opt.undofile = true
 vim.opt.cursorcolumn = false
 vim.opt.swapfile = false
 vim.opt.winborder = "rounded"
+vim.opt.showmode = false
 
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"

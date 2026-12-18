@@ -1,0 +1,33 @@
+#!/bin/sh
+# Waybar module: AMD GPU utilisation and temperature.
+#
+# Output: "GPU: 3% 54°C"  (either "?" if unavailable)
+
+set -u
+
+busy=""
+temp=""
+
+for device in /sys/class/drm/card*/device; do
+	[ -r "$device/gpu_busy_percent" ] || continue
+
+	# amdgpu driver only
+	case "$(readlink -f "$device/driver" 2>/dev/null)" in
+		*/amdgpu) ;;
+		*) continue ;;
+	esac
+
+	busy=$(cat "$device/gpu_busy_percent" 2>/dev/null || true)
+
+	for input in "$device"/hwmon/hwmon*/temp1_input; do
+		[ -r "$input" ] || continue
+		temp=$(cat "$input" 2>/dev/null || true)
+		break
+	done
+
+	break
+done
+
+[ -n "$temp" ] && temp=$((temp / 1000))
+
+printf 'GPU: %s%% %s°C\n' "${busy:-?}" "${temp:-?}"

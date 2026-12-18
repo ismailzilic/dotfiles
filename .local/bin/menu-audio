@@ -1,0 +1,106 @@
+#!/bin/bash
+# Rofi menu for audio: pick the default output/input device, or set its volume.
+#
+# Bound to SUPER + SHIFT + A in ~/.config/hypr/modules/keybinds.lua.
+
+set -eu
+
+for dependency in rofi jq pw-dump wpctl volumectl; do
+	command -v "$dependency" >/dev/null 2>&1 || {
+		printf '%s: %s is required\n' "${0##*/}" "$dependency" >&2
+		exit 1
+	}
+done
+
+# Emit "<id>\t<description>" for every node of the given media class
+list_devices() {
+	pw-dump | jq -r --arg class "$1" '
+		.[]
+		| select(.type == "PipeWire:Interface:Node")
+		| select(.info.props["media.class"] == $class)
+		| "\(.id)\t\(.info.props["node.description"] // .info.props["node.name"])"
+	'
+}
+
+current_volume() {
+	local raw
+
+	raw=$(wpctl get-volume "$1" 2>/dev/null) || return 0
+
+	# Keyed off the [MUTED] flag, not off a 0.00 volume level
+	awk -F': *' '{
+		if (tolower($NF) ~ /muted/) print "muted"
+		else printf "%d", $NF * 100
+	}' <<< "$raw"
+}
+
+set_default_device() {
+	local class=$1 kind=$2
+	local devices selection id
+
+	devices=$(list_devices "$class")
+
+	if [ -z "$devices" ]; then
+		rofi -e "No $kind devices found"
+		return 0
+	fi
+
+	selection=$(cut -f2 <<< "$devices" | rofi -dmenu -p "$kind device: ") || return 0
+	[ -n "$selection" ] || return 0
+
+	id=$(awk -F'\t' -v want="$selection" '$2 == want { print $1; exit }' <<< "$devices")
+
+	if [ -z "$id" ]; then
+		rofi -e "Could not resolve device: $selection"
+		return 1
+	fi
+
+	wpctl set-default "$id"
+
+	pkill -RTMIN+8 waybar || true
+}
+
+set_volume() {
+	local kind=$1 device=$2
+	local current toggle selection
+
+	current=$(current_volume "$device")
+
+	if [ "$current" = "muted" ]; then
+		toggle=unmute
+	else
+		toggle=mute
+	fi
+
+	selection=$(printf '%s\n100\n90\n80\n70\n60\n50\n40\n30\n20\n10\n' "$toggle" |
+		rofi -dmenu -p "$kind volume (${current:-?}): ") || return 0
+	[ -n "$selection" ] || return 0
+
+	if [ "$selection" = "$toggle" ]; then
+		volumectl "$kind" mute
+		return 0
+	fi
+
+	if [[ ! "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -gt 100 ]; then
+		rofi -e "Volume must be $toggle, or a whole number from 0 to 100, got: $selection"
+		return 1
+	fi
+
+	volumectl "$kind" "$selection"
+}
+
+kind=$(printf 'output\ninput\n' | rofi -dmenu -p 'option: ') || exit 0
+
+case "$kind" in
+	output) class="Audio/Sink";   device=@DEFAULT_AUDIO_SINK@ ;;
+	input)  class="Audio/Source"; device=@DEFAULT_AUDIO_SOURCE@ ;;
+	*)      exit 0 ;;
+esac
+
+action=$(printf 'set device\nset volume\n' | rofi -dmenu -p "$kind: ") || exit 0
+
+case "$action" in
+	"set device") set_default_device "$class" "$kind" ;;
+	"set volume") set_volume "$kind" "$device" ;;
+	*)            exit 0 ;;
+esac

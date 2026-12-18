@@ -7,7 +7,7 @@ return {
 ensure_installed = {
 				"help", "rust", "vim", "vimdoc", "markdown", "asm", "c", "cpp",
 				"python", "make", "cmake", "lua", "typescript", "javascript", "bash",
-				"java", "kotlin", "groovy", "xml",
+				"xml",
 			},
       			auto_install = true,
       			sync_install = false,

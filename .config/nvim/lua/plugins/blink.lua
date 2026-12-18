@@ -5,7 +5,7 @@ return {
 		require("blink.cmp").build():pwait()
 	end,
 	opts = {
-		fuzzy = { implementation = "rust" },
+		fuzzy = { implementation = "prefer_rust_with_warning" },
 		keymap = { preset = "super-tab" },
 		appearance = {
 			nerd_font_variant = "mono",

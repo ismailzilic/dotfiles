@@ -1,0 +1,34 @@
+#!/bin/bash
+# Adjust the default PipeWire sink or source, then refresh waybar.
+#
+# Usage: volumectl {output|input} {mute|N%+|N%-|N}
+#
+# Bound to the XF86Audio* keys in ~/.config/hypr/modules/keybinds.lua.
+
+set -eu
+
+usage() {
+	printf 'Usage: %s {output|input} {mute|N%%+|N%%-|N}\n' "${0##*/}" >&2
+	exit 1
+}
+
+[ $# -eq 2 ] || usage
+
+case "$1" in
+	output) device=@DEFAULT_AUDIO_SINK@ ;;
+	input)  device=@DEFAULT_AUDIO_SOURCE@ ;;
+	*)      usage ;;
+esac
+
+action=$2
+
+# "-l 1" caps the result at 100%, no software amplification
+case "$action" in
+	mute)     wpctl set-mute "$device" toggle ;;
+	*%+)      wpctl set-volume -l 1 "$device" "$action" ;;
+	*%-)      wpctl set-volume "$device" "$action" ;;
+	*[!0-9]*) usage ;;
+	*)        wpctl set-volume -l 1 "$device" "${action}%" ;;
+esac
+
+pkill -RTMIN+8 waybar || true

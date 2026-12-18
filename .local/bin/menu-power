@@ -1,0 +1,20 @@
+#!/bin/bash
+# Rofi menu for tuned power profiles.
+#
+# Bound to SUPER + P in ~/.config/hypr/modules/keybinds.lua.
+
+set -eu
+
+choice=$(printf 'performance\nbalanced\nbalanced battery\npower saving\nvirtual host\n' |
+	rofi -dmenu -p 'option: ') || exit 0
+
+case "$choice" in
+	"performance")      profile=throughput-performance ;;
+	"balanced")         profile=balanced ;;
+	"balanced battery") profile=balanced-battery ;;
+	"power saving")     profile=powersave ;;
+	"virtual host")     profile=virtual-host ;;
+	*)                  exit 0 ;;
+esac
+
+exec tuned-adm profile "$profile"

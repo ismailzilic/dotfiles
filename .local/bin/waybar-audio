@@ -1,0 +1,28 @@
+#!/bin/bash
+# Waybar module: default speaker and microphone volume.
+#
+# Output: "Spk: 45 Mic: 30", with either field reading "Muted".
+#
+# Waybar runs this on "interval": "once" and redraws when it receives RTMIN+8,
+# which volumectl sends after every change.
+
+set -u
+
+read_volume() {
+	local raw value
+
+	raw=$(wpctl get-volume "$1" 2>/dev/null) || { printf '?'; return; }
+
+	# wpctl prints "Volume: 0.45", suffixed with "[MUTED]" when muted.
+	value=$(awk -F': *' '{ print $NF }' <<< "$raw")
+
+	if [[ "${value,,}" == *muted* || "$value" == "0.00" ]]; then
+		printf '[MUTED]'
+	else
+		awk -v volume="$value" 'BEGIN { printf "%d", volume * 100 }'
+	fi
+}
+
+printf 'Spk: %s Mic: %s\n' \
+	"$(read_volume @DEFAULT_AUDIO_SINK@)" \
+	"$(read_volume @DEFAULT_AUDIO_SOURCE@)"

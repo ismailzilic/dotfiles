@@ -1,0 +1,23 @@
+#!/bin/bash
+# Waybar module: memory currently in use.
+#
+# Output: "Mem: 23% 3.60 GiB"
+
+set -u
+
+read -r total available <<< "$(awk '
+	/^MemTotal:/     { total = $2 }
+	/^MemAvailable:/ { available = $2 }
+	END              { print total, available }
+' /proc/meminfo)"
+
+if [[ -z "${total:-}" || "$total" -eq 0 ]]; then
+	echo "Mem: ?"
+	exit 0
+fi
+
+used=$((total - available))
+percent=$((used * 100 / total))
+gib=$(awk -v kib="$used" 'BEGIN { printf "%.2f", kib / 1048576 }')
+
+printf 'Mem: %s%% %s GiB\n' "$percent" "$gib"
