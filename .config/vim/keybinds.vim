@@ -1,4 +1,13 @@
-" Set leader key
+" __/\\\________/\\\___________________________        
+"  _\/\\\_______\/\\\___________________________       
+"   _\//\\\______/\\\___/\\\_____________________      
+"    __\//\\\____/\\\___\///_____/\\\\\__/\\\\\___     
+"     ___\//\\\__/\\\_____/\\\__/\\\///\\\\\///\\\_    
+"      ____\//\\\/\\\_____\/\\\_\/\\\_\//\\\__\/\\\_   
+"       _____\//\\\\\______\/\\\_\/\\\__\/\\\__\/\\\_  
+"        ______\//\\\_______\/\\\_\/\\\__\/\\\__\/\\\_ 
+"         _______\///________\///__\///___\///___\///__
+
 let mapleader = " "
 
 " Open netrw with <leader>cd
@@ -45,15 +54,10 @@ nnoremap <leader>dg :DogeGenerate<CR>
 " Substitute word under cursor on line
 nnoremap <leader>s :s/\<<C-r><C-w>\>//gI<Left><Left><Left>
 
-" Make current file executable
-nnoremap <leader>x :!chmod +x %<CR>
-
 " Yank to system clipboard
 nmap <leader>y <Plug>OSCYankOperator
 vmap <leader>y <Plug>OSCYankVisual
 
-" Reload vimrc (adjust path as needed)
-nnoremap <leader>rl :source ~/.vim/vimrc<CR>
+" Make current file executable
+nnoremap <leader>x :!chmod +x %<CR>
 
-" Source current file
-nnoremap <leader><leader> :so<CR>
