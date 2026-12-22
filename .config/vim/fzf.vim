@@ -2,10 +2,10 @@
 
 " Files
 nnoremap <leader>ff :Files<CR>
-nnoremap <leader>fo :History<CR>
+nnoremap <leader>fh :History<CR>
 nnoremap <leader>fb :Buffers<CR>
-nnoremap <leader>fq :CList<CR>    " For quickfix list
-nnoremap <leader>fh :Helptags<CR>
+nnoremap <leader>fq :clist<CR>
+nnoremap <leader>f? :Helptags<CR>
 
 " Grep current string
 nnoremap <leader>fs :Rg <C-r><C-w><CR>

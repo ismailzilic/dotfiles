@@ -1,8 +1,5 @@
-" plugins.vim - Dead simple plugin manager
-" Just source this file in your vimrc
-let s:plugin_dir = expand('~/dotfiles/.config/vim/.vim/plugged')
+let s:plugin_dir = expand('~/dotfiles/.config/vim/installed_plugins')
 
-" Install a plugin if it doesn't exist
 function! s:ensure(repo)
   let name = split(a:repo, '/')[-1]
   let path = s:plugin_dir . '/' . name
@@ -17,7 +14,6 @@ function! s:ensure(repo)
   execute 'set runtimepath+=' . fnameescape(path)
 endfunction
 
-" Your plugins
 call s:ensure('junegunn/fzf')
 call s:ensure('junegunn/fzf.vim')
 call s:ensure('tomasiser/vim-code-dark')

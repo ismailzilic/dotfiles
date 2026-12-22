@@ -5,8 +5,8 @@ let mapleader = " "
 nnoremap <leader>cd :Ex<CR>
 
 " Move selected lines up/down (like Alt-Up/Down)
-vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
+vnoremap J :m '>+1<CR>gv=gv
 
 " Join lines with cursor preserved
 nnoremap J mzJ`z
@@ -48,7 +48,7 @@ nnoremap <leader>s :s/\<<C-r><C-w>\>//gI<Left><Left><Left>
 " Make current file executable
 nnoremap <leader>x :!chmod +x %<CR>
 
-" Yank via OSCYank
+" Yank to system clipboard
 nmap <leader>y <Plug>OSCYankOperator
 vmap <leader>y <Plug>OSCYankVisual
 
